@@ -1,30 +1,9 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
-
-function RecentOrders() {
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    fetchRecentProducts();
-  }, []);
-
-  const fetchRecentProducts = async () => {
-    try {
-      const res = await axios.get(
-        "http://localhost:5000/api/products/recent"
-      );
-
-      setProducts(res.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
+function RecentOrders({ orders = [] }) {
   return (
     <div className="card shadow mt-4">
 
       <div className="card-header bg-primary text-white">
-        <h5 className="mb-0">Recent Products</h5>
+        <h5 className="mb-0">Recent Orders</h5>
       </div>
 
       <div className="card-body">
@@ -33,44 +12,38 @@ function RecentOrders() {
 
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Stock</th>
-              <th>Status</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Total</th>
+              <th>Date</th>
             </tr>
           </thead>
 
           <tbody>
 
-            {products.length === 0 ? (
+            {orders.length === 0 ? (
               <tr>
                 <td colSpan="5" className="text-center">
-                  No Products Found
+                  No Orders Found
                 </td>
               </tr>
             ) : (
-              products.map((product) => (
-                <tr key={product._id}>
+              orders.map((order) => (
+                <tr key={order._id}>
 
-                  <td>{product.name}</td>
+                  <td>{order.customerName}</td>
 
-                  <td>{product.category}</td>
+                  <td>{order.product?.name}</td>
 
-                  <td>₹{product.price}</td>
+                  <td>{order.quantity}</td>
 
-                  <td>{product.stock}</td>
+                  <td>₹{order.totalPrice}</td>
 
                   <td>
-                    {product.stock > 0 ? (
-                      <span className="badge bg-success">
-                        In Stock
-                      </span>
-                    ) : (
-                      <span className="badge bg-danger">
-                        Out Of Stock
-                      </span>
-                    )}
+                    {new Date(
+                      order.createdAt
+                    ).toLocaleDateString()}
                   </td>
 
                 </tr>

@@ -8,17 +8,20 @@ import RecentOrders from "../components/tables/RecentOrders";
 
 import {
   FaBoxOpen,
-  FaExclamationTriangle,
-  FaTimesCircle,
-  FaDatabase,
+  FaUsers,
+  FaShoppingCart,
+  FaRupeeSign,
 } from "react-icons/fa";
 
 function Dashboard() {
   const [stats, setStats] = useState({
     totalProducts: 0,
-    lowStockProducts: 0,
-    outOfStockProducts: 0,
-    recentProducts: [],
+    totalCustomers: 0,
+    totalOrders: 0,
+    totalRevenue: 0,
+    lowStock: 0,
+    outOfStock: 0,
+    recentOrders: [],
   });
 
   useEffect(() => {
@@ -28,7 +31,7 @@ function Dashboard() {
   const fetchDashboard = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/products/dashboard"
+        "http://localhost:5000/api/dashboard"
       );
 
       setStats(res.data);
@@ -49,36 +52,36 @@ function Dashboard() {
           <div className="row">
 
             <DashboardCard
-              title="Total Products"
+              title="Products"
               value={stats.totalProducts}
               color="#0d6efd"
               icon={<FaBoxOpen />}
             />
 
             <DashboardCard
-              title="Low Stock"
-              value={stats.lowStockProducts}
-              color="#ffc107"
-              icon={<FaExclamationTriangle />}
-            />
-
-            <DashboardCard
-              title="Out Of Stock"
-              value={stats.outOfStockProducts}
-              color="#dc3545"
-              icon={<FaTimesCircle />}
-            />
-
-            <DashboardCard
-              title="Database"
-              value="MongoDB"
+              title="Customers"
+              value={stats.totalCustomers}
               color="#198754"
-              icon={<FaDatabase />}
+              icon={<FaUsers />}
+            />
+
+            <DashboardCard
+              title="Orders"
+              value={stats.totalOrders}
+              color="#ffc107"
+              icon={<FaShoppingCart />}
+            />
+
+            <DashboardCard
+              title="Revenue"
+              value={`₹${stats.totalRevenue}`}
+              color="#dc3545"
+              icon={<FaRupeeSign />}
             />
 
           </div>
 
-          <RecentOrders />
+          <RecentOrders orders={stats.recentOrders} />
 
         </div>
       </div>

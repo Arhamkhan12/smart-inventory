@@ -5,11 +5,12 @@ function ProductTable({ products, deleteProduct, editProduct }) {
         <h4 className="mb-0">Product List</h4>
       </div>
 
-      <div className="card-body">
-        <table className="table table-bordered table-hover">
+      <div className="card-body table-responsive">
+        <table className="table table-bordered table-hover align-middle">
           <thead className="table-light">
             <tr>
               <th>ID</th>
+              <th>Image</th>
               <th>Product Name</th>
               <th>Category</th>
               <th>Price</th>
@@ -23,7 +24,7 @@ function ProductTable({ products, deleteProduct, editProduct }) {
           <tbody>
             {products.length === 0 ? (
               <tr>
-                <td colSpan="8" className="text-center">
+                <td colSpan="9" className="text-center">
                   No Products Found
                 </td>
               </tr>
@@ -32,10 +33,33 @@ function ProductTable({ products, deleteProduct, editProduct }) {
                 <tr key={product._id}>
                   <td>{product._id.slice(-6)}</td>
 
+                  <td>
+                    {product.image ? (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        width="70"
+                        height="70"
+                        style={{
+                          objectFit: "cover",
+                          borderRadius: "8px",
+                        }}
+                      />
+                    ) : (
+                      <span className="text-muted">
+                        No Image
+                      </span>
+                    )}
+                  </td>
+
                   <td>{product.name}</td>
+
                   <td>{product.category}</td>
+
                   <td>₹{product.price}</td>
+
                   <td>{product.stock}</td>
+
                   <td>{product.description}</td>
 
                   <td>

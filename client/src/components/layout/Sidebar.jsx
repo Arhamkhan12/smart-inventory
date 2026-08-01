@@ -10,7 +10,16 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa";
 
+import { Link, useNavigate } from "react-router-dom";
+
 function Sidebar() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/");
+  };
+
   return (
     <div
       className="bg-dark text-white p-3"
@@ -26,23 +35,30 @@ function Sidebar() {
       <ul className="nav flex-column">
 
         <li className="nav-item mb-2">
-          <a href="#" className="nav-link text-white">
+          <Link to="/dashboard" className="nav-link text-white">
             <FaTachometerAlt className="me-2" />
             Dashboard
-          </a>
+          </Link>
         </li>
 
         <li className="nav-item mb-2">
-          <a href="#" className="nav-link text-white">
+          <Link to="/products" className="nav-link text-white">
             <FaBoxOpen className="me-2" />
             Products
-          </a>
+          </Link>
+        </li>
+
+        <li className="nav-item mb-2">
+          <Link to="/orders" className="nav-link text-white">
+            <FaShoppingCart className="me-2" />
+            Orders
+          </Link>
         </li>
 
         <li className="nav-item mb-2">
           <a href="#" className="nav-link text-white">
-            <FaTags className="me-2" />
-            Categories
+            <FaUsers className="me-2" />
+            Customers
           </a>
         </li>
 
@@ -55,15 +71,8 @@ function Sidebar() {
 
         <li className="nav-item mb-2">
           <a href="#" className="nav-link text-white">
-            <FaUsers className="me-2" />
-            Customers
-          </a>
-        </li>
-
-        <li className="nav-item mb-2">
-          <a href="#" className="nav-link text-white">
-            <FaShoppingCart className="me-2" />
-            Orders
+            <FaTags className="me-2" />
+            Categories
           </a>
         </li>
 
@@ -82,10 +91,13 @@ function Sidebar() {
         </li>
 
         <li className="nav-item mt-4">
-          <a href="#" className="nav-link text-danger">
+          <button
+            className="btn btn-danger w-100"
+            onClick={handleLogout}
+          >
             <FaSignOutAlt className="me-2" />
             Logout
-          </a>
+          </button>
         </li>
 
       </ul>
