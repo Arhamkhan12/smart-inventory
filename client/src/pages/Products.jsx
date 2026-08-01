@@ -18,7 +18,6 @@ function Products() {
 
   const productsPerPage = 5;
 
-  // Fetch Products
   const fetchProducts = async () => {
     try {
       const res = await axios.get(
@@ -35,13 +34,24 @@ function Products() {
     fetchProducts();
   }, []);
 
-  // Add / Update Product
-  const addProduct = async (newProduct) => {
+  const addProduct = async (product) => {
     try {
+      const formData = new FormData();
+
+      formData.append("name", product.name);
+      formData.append("category", product.category);
+      formData.append("price", product.price);
+      formData.append("stock", product.stock);
+      formData.append("description", product.description);
+
+      if (product.image) {
+        formData.append("image", product.image);
+      }
+
       if (editingProduct) {
         await axios.put(
           `http://localhost:5000/api/products/${editingProduct._id}`,
-          newProduct
+          formData
         );
 
         toast.success("Product Updated");
@@ -49,19 +59,19 @@ function Products() {
       } else {
         await axios.post(
           "http://localhost:5000/api/products",
-          newProduct
+          formData
         );
 
         toast.success("Product Added");
       }
 
       fetchProducts();
+
     } catch (error) {
       toast.error("Something went wrong");
     }
   };
 
-  // Delete Product
   const deleteProduct = async (id) => {
     try {
       await axios.delete(
@@ -71,17 +81,16 @@ function Products() {
       toast.success("Product Deleted");
 
       fetchProducts();
+
     } catch (error) {
       toast.error("Delete Failed");
     }
   };
 
-  // Edit Product
   const editProduct = (product) => {
     setEditingProduct(product);
   };
 
-  // Search + Filter
   const filteredProducts = products.filter((product) => {
     const matchSearch = product.name
       .toLowerCase()
@@ -94,7 +103,6 @@ function Products() {
     return matchSearch && matchCategory;
   });
 
-  // Pagination
   const totalPages = Math.ceil(
     filteredProducts.length / productsPerPage
   );

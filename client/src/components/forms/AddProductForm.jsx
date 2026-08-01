@@ -1,21 +1,35 @@
 import { useState, useEffect } from "react";
 
 function AddProductForm({ addProduct, editingProduct }) {
+
   const [product, setProduct] = useState({
     name: "",
     category: "",
     price: "",
     stock: "",
     description: "",
+    image: null,
   });
 
   useEffect(() => {
     if (editingProduct) {
-      setProduct(editingProduct);
+      setProduct({
+        ...editingProduct,
+        image: null,
+      });
     }
   }, [editingProduct]);
 
   const handleChange = (e) => {
+    if (e.target.name === "image") {
+      setProduct({
+        ...product,
+        image: e.target.files[0],
+      });
+
+      return;
+    }
+
     setProduct({
       ...product,
       [e.target.name]: e.target.value,
@@ -31,7 +45,7 @@ function AddProductForm({ addProduct, editingProduct }) {
       !product.price ||
       !product.stock
     ) {
-      alert("Please fill all required fields");
+      alert("Please fill all fields");
       return;
     }
 
@@ -43,7 +57,10 @@ function AddProductForm({ addProduct, editingProduct }) {
       price: "",
       stock: "",
       description: "",
+      image: null,
     });
+
+    e.target.reset();
   };
 
   return (
@@ -51,7 +68,9 @@ function AddProductForm({ addProduct, editingProduct }) {
 
       <div className="card-header bg-primary text-white">
         <h4>
-          {editingProduct ? "Update Product" : "Add New Product"}
+          {editingProduct
+            ? "Update Product"
+            : "Add New Product"}
         </h4>
       </div>
 
@@ -60,7 +79,8 @@ function AddProductForm({ addProduct, editingProduct }) {
         <form onSubmit={handleSubmit}>
 
           <div className="mb-3">
-            <label className="form-label">Product Name</label>
+            <label>Product Name</label>
+
             <input
               type="text"
               name="name"
@@ -71,7 +91,8 @@ function AddProductForm({ addProduct, editingProduct }) {
           </div>
 
           <div className="mb-3">
-            <label className="form-label">Category</label>
+            <label>Category</label>
+
             <input
               type="text"
               name="category"
@@ -82,7 +103,8 @@ function AddProductForm({ addProduct, editingProduct }) {
           </div>
 
           <div className="mb-3">
-            <label className="form-label">Price</label>
+            <label>Price</label>
+
             <input
               type="number"
               name="price"
@@ -93,7 +115,8 @@ function AddProductForm({ addProduct, editingProduct }) {
           </div>
 
           <div className="mb-3">
-            <label className="form-label">Stock</label>
+            <label>Stock</label>
+
             <input
               type="number"
               name="stock"
@@ -104,21 +127,36 @@ function AddProductForm({ addProduct, editingProduct }) {
           </div>
 
           <div className="mb-3">
-            <label className="form-label">Description</label>
+            <label>Description</label>
+
             <textarea
               name="description"
               className="form-control"
               rows="3"
               value={product.description}
               onChange={handleChange}
-            ></textarea>
+            />
+          </div>
+
+          <div className="mb-3">
+            <label>Product Image</label>
+
+            <input
+              type="file"
+              name="image"
+              className="form-control"
+              accept="image/*"
+              onChange={handleChange}
+            />
           </div>
 
           <button
-            type="submit"
             className="btn btn-success w-100"
+            type="submit"
           >
-            {editingProduct ? "Update Product" : "Save Product"}
+            {editingProduct
+              ? "Update Product"
+              : "Save Product"}
           </button>
 
         </form>

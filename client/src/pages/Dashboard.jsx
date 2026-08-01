@@ -16,8 +16,9 @@ import {
 function Dashboard() {
   const [stats, setStats] = useState({
     totalProducts: 0,
-    lowStock: 0,
-    outOfStock: 0,
+    lowStockProducts: 0,
+    outOfStockProducts: 0,
+    recentProducts: [],
   });
 
   useEffect(() => {
@@ -27,7 +28,7 @@ function Dashboard() {
   const fetchDashboard = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/dashboard"
+        "http://localhost:5000/api/products/dashboard"
       );
 
       setStats(res.data);
@@ -48,7 +49,7 @@ function Dashboard() {
           <div className="row">
 
             <DashboardCard
-              title="Products"
+              title="Total Products"
               value={stats.totalProducts}
               color="#0d6efd"
               icon={<FaBoxOpen />}
@@ -56,14 +57,14 @@ function Dashboard() {
 
             <DashboardCard
               title="Low Stock"
-              value={stats.lowStock}
+              value={stats.lowStockProducts}
               color="#ffc107"
               icon={<FaExclamationTriangle />}
             />
 
             <DashboardCard
               title="Out Of Stock"
-              value={stats.outOfStock}
+              value={stats.outOfStockProducts}
               color="#dc3545"
               icon={<FaTimesCircle />}
             />

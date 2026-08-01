@@ -1,8 +1,11 @@
 import express from "express";
 
+import upload from "../middleware/upload.js";
+
 import {
   getProducts,
   getRecentProducts,
+  getDashboardStats,
   addProduct,
   updateProduct,
   deleteProduct,
@@ -10,19 +13,16 @@ import {
 
 const router = express.Router();
 
-// Recent Products
+router.get("/dashboard", getDashboardStats);
+
 router.get("/recent", getRecentProducts);
 
-// Get All Products
 router.get("/", getProducts);
 
-// Add Product
-router.post("/", addProduct);
+router.post("/", upload.single("image"), addProduct);
 
-// Update Product
-router.put("/:id", updateProduct);
+router.put("/:id", upload.single("image"), updateProduct);
 
-// Delete Product
 router.delete("/:id", deleteProduct);
 
 export default router;
