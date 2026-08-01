@@ -5,6 +5,7 @@ import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
 import DashboardCard from "../components/cards/DashboardCard";
 import RecentOrders from "../components/tables/RecentOrders";
+import AnalyticsChart from "../components/charts/AnalyticsChart";
 
 import {
   FaBoxOpen,
@@ -42,9 +43,11 @@ function Dashboard() {
 
   return (
     <div className="d-flex">
+
       <Sidebar />
 
       <div className="flex-grow-1">
+
         <Navbar />
 
         <div className="container-fluid mt-4">
@@ -52,21 +55,21 @@ function Dashboard() {
           <div className="row">
 
             <DashboardCard
-              title="Products"
+              title="Total Products"
               value={stats.totalProducts}
               color="#0d6efd"
               icon={<FaBoxOpen />}
             />
 
             <DashboardCard
-              title="Customers"
+              title="Total Customers"
               value={stats.totalCustomers}
               color="#198754"
               icon={<FaUsers />}
             />
 
             <DashboardCard
-              title="Orders"
+              title="Total Orders"
               value={stats.totalOrders}
               color="#ffc107"
               icon={<FaShoppingCart />}
@@ -81,10 +84,14 @@ function Dashboard() {
 
           </div>
 
+          <AnalyticsChart stats={stats} />
+
           <RecentOrders orders={stats.recentOrders} />
 
         </div>
+
       </div>
+
     </div>
   );
 }

@@ -10,7 +10,7 @@ import {
   FaSignOutAlt,
 } from "react-icons/fa";
 
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 function Sidebar() {
   const navigate = useNavigate();
@@ -19,6 +19,13 @@ function Sidebar() {
     localStorage.removeItem("token");
     navigate("/");
   };
+
+  const navClass = ({ isActive }) =>
+    `nav-link ${
+      isActive
+        ? "bg-primary text-white rounded"
+        : "text-white"
+    }`;
 
   return (
     <div
@@ -35,31 +42,53 @@ function Sidebar() {
       <ul className="nav flex-column">
 
         <li className="nav-item mb-2">
-          <Link to="/dashboard" className="nav-link text-white">
+          <NavLink
+            to="/dashboard"
+            className={navClass}
+          >
             <FaTachometerAlt className="me-2" />
             Dashboard
-          </Link>
+          </NavLink>
         </li>
 
         <li className="nav-item mb-2">
-          <Link to="/products" className="nav-link text-white">
+          <NavLink
+            to="/products"
+            className={navClass}
+          >
             <FaBoxOpen className="me-2" />
             Products
-          </Link>
+          </NavLink>
         </li>
 
         <li className="nav-item mb-2">
-          <Link to="/orders" className="nav-link text-white">
+          <NavLink
+            to="/categories"
+            className={navClass}
+          >
+            <FaTags className="me-2" />
+            Categories
+          </NavLink>
+        </li>
+
+        <li className="nav-item mb-2">
+          <NavLink
+            to="/orders"
+            className={navClass}
+          >
             <FaShoppingCart className="me-2" />
             Orders
-          </Link>
+          </NavLink>
         </li>
 
         <li className="nav-item mb-2">
-          <a href="#" className="nav-link text-white">
-            <FaUsers className="me-2" />
-            Customers
-          </a>
+          <NavLink
+            to="/reports"
+            className={navClass}
+          >
+            <FaChartBar className="me-2" />
+            Reports
+          </NavLink>
         </li>
 
         <li className="nav-item mb-2">
@@ -71,15 +100,8 @@ function Sidebar() {
 
         <li className="nav-item mb-2">
           <a href="#" className="nav-link text-white">
-            <FaTags className="me-2" />
-            Categories
-          </a>
-        </li>
-
-        <li className="nav-item mb-2">
-          <a href="#" className="nav-link text-white">
-            <FaChartBar className="me-2" />
-            Reports
+            <FaUsers className="me-2" />
+            Customers
           </a>
         </li>
 

@@ -10,6 +10,7 @@ import Pagination from "../components/pagination/Pagination";
 
 function Products() {
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [editingProduct, setEditingProduct] = useState(null);
 
   const [search, setSearch] = useState("");
@@ -18,6 +19,9 @@ function Products() {
 
   const productsPerPage = 5;
 
+  // =============================
+  // Fetch Products
+  // =============================
   const fetchProducts = async () => {
     try {
       const res = await axios.get(
@@ -30,10 +34,32 @@ function Products() {
     }
   };
 
+  // =============================
+  // Fetch Categories
+  // =============================
+  const fetchCategories = async () => {
+    try {
+      const res = await axios.get(
+        "http://localhost:5000/api/categories"
+      );
+
+      console.log("Categories:", res.data);
+
+      setCategories(res.data);
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to load categories");
+    }
+  };
+
   useEffect(() => {
     fetchProducts();
+    fetchCategories();
   }, []);
 
+  // =============================
+  // Add / Update Product
+  // =============================
   const addProduct = async (product) => {
     try {
       const formData = new FormData();
@@ -66,12 +92,16 @@ function Products() {
       }
 
       fetchProducts();
-
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error(
+        error.response?.data?.message || "Something went wrong"
+      );
     }
   };
 
+  // =============================
+  // Delete Product
+  // =============================
   const deleteProduct = async (id) => {
     try {
       await axios.delete(
@@ -81,16 +111,21 @@ function Products() {
       toast.success("Product Deleted");
 
       fetchProducts();
-
     } catch (error) {
       toast.error("Delete Failed");
     }
   };
 
+  // =============================
+  // Edit Product
+  // =============================
   const editProduct = (product) => {
     setEditingProduct(product);
   };
 
+  // =============================
+  // Search + Filter
+  // =============================
   const filteredProducts = products.filter((product) => {
     const matchSearch = product.name
       .toLowerCase()
@@ -103,6 +138,9 @@ function Products() {
     return matchSearch && matchCategory;
   });
 
+  // =============================
+  // Pagination
+  // =============================
   const totalPages = Math.ceil(
     filteredProducts.length / productsPerPage
   );
@@ -113,11 +151,10 @@ function Products() {
   const indexOfFirstProduct =
     indexOfLastProduct - productsPerPage;
 
-  const currentProducts =
-    filteredProducts.slice(
-      indexOfFirstProduct,
-      indexOfLastProduct
-    );
+  const currentProducts = filteredProducts.slice(
+    indexOfFirstProduct,
+    indexOfLastProduct
+  );
 
   return (
     <div className="container-fluid p-4">
@@ -129,6 +166,7 @@ function Products() {
       <AddProductForm
         addProduct={addProduct}
         editingProduct={editingProduct}
+        categories={categories}
       />
 
       <SearchProduct

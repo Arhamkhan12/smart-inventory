@@ -5,7 +5,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Products from "./pages/Products";
 import Orders from "./pages/Orders";
-import Customers from "./pages/Customers";
+import Reports from "./pages/Reports";
+import Categories from "./pages/Categories";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -46,10 +47,19 @@ function App() {
         />
 
         <Route
-          path="/customers"
+          path="/categories"
           element={
             <ProtectedRoute>
-              <Customers />
+              <Categories />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/reports"
+          element={
+            <ProtectedRoute>
+              <Reports />
             </ProtectedRoute>
           }
         />

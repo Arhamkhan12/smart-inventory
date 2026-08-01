@@ -1,7 +1,10 @@
 import { useState, useEffect } from "react";
 
-function AddProductForm({ addProduct, editingProduct }) {
-
+function AddProductForm({
+  addProduct,
+  editingProduct,
+  categories,
+}) {
   const [product, setProduct] = useState({
     name: "",
     category: "",
@@ -26,7 +29,6 @@ function AddProductForm({ addProduct, editingProduct }) {
         ...product,
         image: e.target.files[0],
       });
-
       return;
     }
 
@@ -65,7 +67,6 @@ function AddProductForm({ addProduct, editingProduct }) {
 
   return (
     <div className="card shadow mt-4">
-
       <div className="card-header bg-primary text-white">
         <h4>
           {editingProduct
@@ -75,7 +76,6 @@ function AddProductForm({ addProduct, editingProduct }) {
       </div>
 
       <div className="card-body">
-
         <form onSubmit={handleSubmit}>
 
           <div className="mb-3">
@@ -93,13 +93,25 @@ function AddProductForm({ addProduct, editingProduct }) {
           <div className="mb-3">
             <label>Category</label>
 
-            <input
-              type="text"
+            <select
               name="category"
-              className="form-control"
+              className="form-select"
               value={product.category}
               onChange={handleChange}
-            />
+            >
+              <option value="">
+                Select Category
+              </option>
+
+              {categories.map((cat) => (
+                <option
+                  key={cat._id}
+                  value={cat.name}
+                >
+                  {cat.name}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="mb-3">
@@ -160,9 +172,7 @@ function AddProductForm({ addProduct, editingProduct }) {
           </button>
 
         </form>
-
       </div>
-
     </div>
   );
 }
