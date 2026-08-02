@@ -41,6 +41,7 @@ function Sidebar() {
 
       <ul className="nav flex-column">
 
+        {/* Dashboard */}
         <li className="nav-item mb-2">
           <NavLink
             to="/dashboard"
@@ -51,6 +52,7 @@ function Sidebar() {
           </NavLink>
         </li>
 
+        {/* Products */}
         <li className="nav-item mb-2">
           <NavLink
             to="/products"
@@ -61,6 +63,7 @@ function Sidebar() {
           </NavLink>
         </li>
 
+        {/* Categories */}
         <li className="nav-item mb-2">
           <NavLink
             to="/categories"
@@ -71,6 +74,29 @@ function Sidebar() {
           </NavLink>
         </li>
 
+        {/* Suppliers */}
+        <li className="nav-item mb-2">
+          <NavLink
+            to="/suppliers"
+            className={navClass}
+          >
+            <FaTruck className="me-2" />
+            Suppliers
+          </NavLink>
+        </li>
+
+        {/* Customers */}
+        <li className="nav-item mb-2">
+          <NavLink
+            to="/customers"
+            className={navClass}
+          >
+            <FaUsers className="me-2" />
+            Customers
+          </NavLink>
+        </li>
+
+        {/* Orders */}
         <li className="nav-item mb-2">
           <NavLink
             to="/orders"
@@ -81,6 +107,7 @@ function Sidebar() {
           </NavLink>
         </li>
 
+        {/* Reports */}
         <li className="nav-item mb-2">
           <NavLink
             to="/reports"
@@ -91,27 +118,18 @@ function Sidebar() {
           </NavLink>
         </li>
 
+        {/* Settings */}
         <li className="nav-item mb-2">
-          <a href="#" className="nav-link text-white">
-            <FaTruck className="me-2" />
-            Suppliers
-          </a>
-        </li>
-
-        <li className="nav-item mb-2">
-          <a href="#" className="nav-link text-white">
-            <FaUsers className="me-2" />
-            Customers
-          </a>
-        </li>
-
-        <li className="nav-item mb-2">
-          <a href="#" className="nav-link text-white">
+          <NavLink
+            to="/settings"
+            className={navClass}
+          >
             <FaCog className="me-2" />
             Settings
-          </a>
+          </NavLink>
         </li>
 
+        {/* Logout */}
         <li className="nav-item mt-4">
           <button
             className="btn btn-danger w-100"

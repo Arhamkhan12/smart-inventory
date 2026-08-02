@@ -5,11 +5,20 @@ import { toast } from "react-toastify";
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
 import OrderForm from "../components/forms/OrderForm";
+import SearchOrder from "../components/forms/SearchOrder";
 import OrderTable from "../components/tables/OrderTable";
+import Pagination from "../components/pagination/Pagination";
 
 function Orders() {
   const [products, setProducts] = useState([]);
+  const [customers, setCustomers] = useState([]);
   const [orders, setOrders] = useState([]);
+
+  const [search, setSearch] = useState("");
+
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const ordersPerPage = 5;
 
   // Fetch Products
   const fetchProducts = async () => {
@@ -21,6 +30,19 @@ function Orders() {
       setProducts(res.data);
     } catch (error) {
       toast.error("Failed to load products");
+    }
+  };
+
+  // Fetch Customers
+  const fetchCustomers = async () => {
+    try {
+      const res = await axios.get(
+        "http://localhost:5000/api/customers"
+      );
+
+      setCustomers(res.data);
+    } catch (error) {
+      toast.error("Failed to load customers");
     }
   };
 
@@ -39,6 +61,7 @@ function Orders() {
 
   useEffect(() => {
     fetchProducts();
+    fetchCustomers();
     fetchOrders();
   }, []);
 
@@ -73,11 +96,42 @@ function Orders() {
       toast.success("Order Deleted");
 
       fetchOrders();
+      fetchProducts();
 
     } catch (error) {
       toast.error("Delete Failed");
     }
   };
+
+  // Search
+  const filteredOrders = orders.filter((order) => {
+    const customerMatch = order.customerName
+      ?.toLowerCase()
+      .includes(search.toLowerCase());
+
+    const productMatch = order.product?.name
+      ?.toLowerCase()
+      .includes(search.toLowerCase());
+
+    return customerMatch || productMatch;
+  });
+
+  // Pagination
+  const totalPages = Math.ceil(
+    filteredOrders.length / ordersPerPage
+  );
+
+  const indexOfLastOrder =
+    currentPage * ordersPerPage;
+
+  const indexOfFirstOrder =
+    indexOfLastOrder - ordersPerPage;
+
+  const currentOrders =
+    filteredOrders.slice(
+      indexOfFirstOrder,
+      indexOfLastOrder
+    );
 
   return (
     <div className="d-flex">
@@ -96,12 +150,24 @@ function Orders() {
 
           <OrderForm
             products={products}
+            customers={customers}
             createOrder={createOrder}
           />
 
+          <SearchOrder
+            search={search}
+            setSearch={setSearch}
+          />
+
           <OrderTable
-            orders={orders}
+            orders={currentOrders}
             deleteOrder={deleteOrder}
+          />
+
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            setCurrentPage={setCurrentPage}
           />
 
         </div>

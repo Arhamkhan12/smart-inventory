@@ -1,6 +1,8 @@
 import Customer from "../models/Customer.js";
 
+// ==============================
 // Get All Customers
+// ==============================
 export const getCustomers = async (req, res) => {
   try {
     const customers = await Customer.find().sort({
@@ -15,38 +17,22 @@ export const getCustomers = async (req, res) => {
   }
 };
 
+// ==============================
 // Add Customer
+// ==============================
 export const addCustomer = async (req, res) => {
   try {
-    const {
-      name,
-      email,
-      phone,
-      address,
-      city,
-      state,
-      pincode,
-    } = req.body;
-
     const existingCustomer = await Customer.findOne({
-      email,
+      email: req.body.email,
     });
 
     if (existingCustomer) {
       return res.status(400).json({
-        message: "Customer already exists",
+        message: "Customer already exists with this email",
       });
     }
 
-    const customer = await Customer.create({
-      name,
-      email,
-      phone,
-      address,
-      city,
-      state,
-      pincode,
-    });
+    const customer = await Customer.create(req.body);
 
     res.status(201).json(customer);
   } catch (error) {
@@ -56,7 +42,9 @@ export const addCustomer = async (req, res) => {
   }
 };
 
+// ==============================
 // Update Customer
+// ==============================
 export const updateCustomer = async (req, res) => {
   try {
     const customer = await Customer.findByIdAndUpdate(
@@ -75,7 +63,9 @@ export const updateCustomer = async (req, res) => {
   }
 };
 
+// ==============================
 // Delete Customer
+// ==============================
 export const deleteCustomer = async (req, res) => {
   try {
     await Customer.findByIdAndDelete(req.params.id);

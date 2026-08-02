@@ -7,6 +7,8 @@ import Products from "./pages/Products";
 import Orders from "./pages/Orders";
 import Reports from "./pages/Reports";
 import Categories from "./pages/Categories";
+import Suppliers from "./pages/Suppliers";
+import Customers from "./pages/Customers";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -38,6 +40,15 @@ function App() {
         />
 
         <Route
+          path="/categories"
+          element={
+            <ProtectedRoute>
+              <Categories />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
           path="/orders"
           element={
             <ProtectedRoute>
@@ -47,10 +58,19 @@ function App() {
         />
 
         <Route
-          path="/categories"
+          path="/suppliers"
           element={
             <ProtectedRoute>
-              <Categories />
+              <Suppliers />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/customers"
+          element={
+            <ProtectedRoute>
+              <Customers />
             </ProtectedRoute>
           }
         />
