@@ -1,4 +1,31 @@
+import { Link } from "react-router-dom";
+import Swal from "sweetalert2";
+
 function OrderTable({ orders, deleteOrder }) {
+  const handleDelete = (id) => {
+        Swal.fire({
+          title: "Delete Order?",
+          text: "You won't be able to recover this Category!",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#dc3545",
+          cancelButtonColor: "#6c757d",
+          confirmButtonText: "Yes, Delete",
+          cancelButtonText: "Cancel",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            deleteOrder(id);
+    
+            Swal.fire({
+              icon: "success",
+              title: "Deleted!",
+              text: "Order deleted successfully.",
+              timer: 1500,
+              showConfirmButton: false,
+            });
+          };
+        });
+      };
   return (
     <div className="card shadow mt-4">
       <div className="card-header bg-dark text-white">
@@ -57,10 +84,21 @@ function OrderTable({ orders, deleteOrder }) {
 
                   <td>
 
+                    {/* Invoice Button */}
+
+                    <Link
+                      to={`/invoice/${order._id}`}
+                      className="btn btn-primary btn-sm me-2"
+                    >
+                      Invoice
+                    </Link>
+
+                    {/* Delete Button */}
+
                     <button
                       className="btn btn-danger btn-sm"
                       onClick={() =>
-                        deleteOrder(order._id)
+                        handleDelete(order._id)
                       }
                     >
                       Delete

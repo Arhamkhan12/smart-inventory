@@ -8,6 +8,7 @@ import {
   FaChartBar,
   FaCog,
   FaSignOutAlt,
+  FaHistory,
 } from "react-icons/fa";
 
 import { NavLink, useNavigate } from "react-router-dom";
@@ -41,95 +42,72 @@ function Sidebar() {
 
       <ul className="nav flex-column">
 
-        {/* Dashboard */}
         <li className="nav-item mb-2">
-          <NavLink
-            to="/dashboard"
-            className={navClass}
-          >
+          <NavLink to="/dashboard" className={navClass}>
             <FaTachometerAlt className="me-2" />
             Dashboard
           </NavLink>
         </li>
 
-        {/* Products */}
         <li className="nav-item mb-2">
-          <NavLink
-            to="/products"
-            className={navClass}
-          >
+          <NavLink to="/products" className={navClass}>
             <FaBoxOpen className="me-2" />
             Products
           </NavLink>
         </li>
 
-        {/* Categories */}
         <li className="nav-item mb-2">
-          <NavLink
-            to="/categories"
-            className={navClass}
-          >
+          <NavLink to="/categories" className={navClass}>
             <FaTags className="me-2" />
             Categories
           </NavLink>
         </li>
 
-        {/* Suppliers */}
         <li className="nav-item mb-2">
-          <NavLink
-            to="/suppliers"
-            className={navClass}
-          >
-            <FaTruck className="me-2" />
-            Suppliers
-          </NavLink>
-        </li>
-
-        {/* Customers */}
-        <li className="nav-item mb-2">
-          <NavLink
-            to="/customers"
-            className={navClass}
-          >
-            <FaUsers className="me-2" />
-            Customers
-          </NavLink>
-        </li>
-
-        {/* Orders */}
-        <li className="nav-item mb-2">
-          <NavLink
-            to="/orders"
-            className={navClass}
-          >
+          <NavLink to="/orders" className={navClass}>
             <FaShoppingCart className="me-2" />
             Orders
           </NavLink>
         </li>
 
-        {/* Reports */}
         <li className="nav-item mb-2">
-          <NavLink
-            to="/reports"
-            className={navClass}
-          >
+          <NavLink to="/suppliers" className={navClass}>
+            <FaTruck className="me-2" />
+            Suppliers
+          </NavLink>
+        </li>
+
+        <li className="nav-item mb-2">
+          <NavLink to="/customers" className={navClass}>
+            <FaUsers className="me-2" />
+            Customers
+          </NavLink>
+        </li>
+
+        <li className="nav-item mb-2">
+          <NavLink to="/reports" className={navClass}>
             <FaChartBar className="me-2" />
             Reports
           </NavLink>
         </li>
 
-        {/* Settings */}
         <li className="nav-item mb-2">
-          <NavLink
-            to="/settings"
-            className={navClass}
-          >
-            <FaCog className="me-2" />
-            Settings
+          <NavLink to="/stock-history" className={navClass}>
+            <FaHistory className="me-2" />
+            Stock History
           </NavLink>
         </li>
 
-        {/* Logout */}
+       <li className="nav-item mb-2">
+  <NavLink
+    to="/settings"
+    className={navClass}
+  >
+    <FaCog className="me-2" />
+    Settings
+  </NavLink>
+</li>
+
         <li className="nav-item mt-4">
           <button
             className="btn btn-danger w-100"

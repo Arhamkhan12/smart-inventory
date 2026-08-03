@@ -12,19 +12,30 @@ import customerRoutes from "./routes/customerRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import supplierRoutes from "./routes/supplierRoutes.js";
 import reportRoutes from "./routes/reportRoutes.js";
+import stockHistoryRoutes from "./routes/stockHistoryRoutes.js";
+import invoiceRoutes from "./routes/invoiceRoutes.js";
 
 dotenv.config();
 
 const app = express();
 
+// ======================
 // Connect MongoDB
+// ======================
+
 connectDB();
 
+// ======================
 // Middlewares
+// ======================
+
 app.use(cors());
 app.use(express.json());
 
+// ======================
 // Home Route
+// ======================
+
 app.get("/", (req, res) => {
   res.send("Smart Inventory API Running...");
 });
@@ -48,6 +59,10 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/suppliers", supplierRoutes);
 
 app.use("/api/reports", reportRoutes);
+
+app.use("/api/stock-history", stockHistoryRoutes);
+
+app.use("/api/invoice", invoiceRoutes);
 
 // ======================
 // Start Server

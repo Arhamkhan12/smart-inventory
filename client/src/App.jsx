@@ -9,6 +9,10 @@ import Reports from "./pages/Reports";
 import Categories from "./pages/Categories";
 import Suppliers from "./pages/Suppliers";
 import Customers from "./pages/Customers";
+import StockHistory from "./pages/StockHistory";
+import Invoice from "./pages/Invoice";
+import Settings from "./pages/Settings";
+import NotFound from "./pages/NotFound";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -83,6 +87,35 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route
+          path="/stock-history"
+          element={
+            <ProtectedRoute>
+              <StockHistory />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* ================= Invoice Route ================= */}
+
+        <Route
+          path="/invoice/:id"
+          element={
+            <ProtectedRoute>
+              <Invoice />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <Settings />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="*" element={<NotFound />} />
 
       </Routes>
     </BrowserRouter>

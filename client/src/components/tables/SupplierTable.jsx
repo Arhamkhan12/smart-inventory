@@ -1,20 +1,48 @@
+import Swal from "sweetalert2";
 function SupplierTable({
   suppliers,
   deleteSupplier,
   editSupplier,
 }) {
+  const handleDelete = (id) => {
+        Swal.fire({
+          title: "Delete Supplier?",
+          text: "You won't be able to recover this Supplier!",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#dc3545",
+          cancelButtonColor: "#6c757d",
+          confirmButtonText: "Yes, Delete",
+          cancelButtonText: "Cancel",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            deleteSupplier(id);
+    
+            Swal.fire({
+              icon: "success",
+              title: "Deleted!",
+              text: "Supplier deleted successfully.",
+              timer: 1500,
+              showConfirmButton: false,
+            });
+          };
+        });
+      };
   return (
     <div className="card shadow">
 
       <div className="card-header bg-dark text-white">
-        <h4 className="mb-0">Supplier List</h4>
+        <h4 className="mb-0">
+          Supplier List
+        </h4>
       </div>
 
-      <div className="card-body">
+      <div className="card-body table-responsive">
 
-        <table className="table table-bordered table-hover">
+        <table className="table table-bordered table-hover align-middle">
 
           <thead className="table-light">
+
             <tr>
               <th>ID</th>
               <th>Name</th>
@@ -23,21 +51,28 @@ function SupplierTable({
               <th>Address</th>
               <th>Action</th>
             </tr>
+
           </thead>
 
           <tbody>
 
             {suppliers.length === 0 ? (
+
               <tr>
+
                 <td
                   colSpan="6"
                   className="text-center"
                 >
                   No Suppliers Found
                 </td>
+
               </tr>
+
             ) : (
+
               suppliers.map((supplier) => (
+
                 <tr key={supplier._id}>
 
                   <td>
@@ -66,7 +101,7 @@ function SupplierTable({
                     <button
                       className="btn btn-danger btn-sm"
                       onClick={() =>
-                        deleteSupplier(supplier._id)
+                        handleDelete(supplier._id)
                       }
                     >
                       Delete
@@ -75,7 +110,9 @@ function SupplierTable({
                   </td>
 
                 </tr>
+
               ))
+
             )}
 
           </tbody>

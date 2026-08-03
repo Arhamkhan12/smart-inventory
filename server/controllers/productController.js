@@ -1,12 +1,15 @@
 import Product from "../models/Product.js";
 import cloudinary from "../config/cloudinary.js";
+import StockHistory from "../models/StockHistory.js";
 
 // =======================
 // Get All Products
 // =======================
 export const getProducts = async (req, res) => {
   try {
-    const products = await Product.find().sort({ createdAt: -1 });
+    const products = await Product.find().sort({
+      createdAt: -1,
+    });
 
     res.status(200).json(products);
   } catch (error) {
@@ -21,7 +24,13 @@ export const getProducts = async (req, res) => {
 // =======================
 export const addProduct = async (req, res) => {
   try {
-    const { name, category, price, stock, description } = req.body;
+    const {
+      name,
+      category,
+      price,
+      stock,
+      description,
+    } = req.body;
 
     let image = "";
 
@@ -52,6 +61,15 @@ export const addProduct = async (req, res) => {
       image,
     });
 
+    // Stock History
+    await StockHistory.create({
+      product: product._id,
+      productName: product.name,
+      action: "Added",
+      quantity: Number(stock),
+      stockAfter: Number(stock),
+    });
+
     res.status(201).json(product);
 
   } catch (error) {
@@ -66,6 +84,14 @@ export const addProduct = async (req, res) => {
 // =======================
 export const updateProduct = async (req, res) => {
   try {
+    const oldProduct = await Product.findById(req.params.id);
+
+    if (!oldProduct) {
+      return res.status(404).json({
+        message: "Product Not Found",
+      });
+    }
+
     let data = req.body;
 
     if (req.file) {
@@ -84,6 +110,26 @@ export const updateProduct = async (req, res) => {
       });
 
       data.image = result.secure_url;
+    }
+
+    const newStock =
+      data.stock !== undefined
+        ? Number(data.stock)
+        : oldProduct.stock;
+
+    if (newStock !== oldProduct.stock) {
+      const difference = newStock - oldProduct.stock;
+
+      await StockHistory.create({
+        product: oldProduct._id,
+        productName: oldProduct.name,
+        action:
+          difference > 0
+            ? "Stock Added"
+            : "Stock Removed",
+        quantity: Math.abs(difference),
+        stockAfter: newStock,
+      });
     }
 
     const product = await Product.findByIdAndUpdate(
@@ -108,6 +154,22 @@ export const updateProduct = async (req, res) => {
 // =======================
 export const deleteProduct = async (req, res) => {
   try {
+    const product = await Product.findById(req.params.id);
+
+    if (!product) {
+      return res.status(404).json({
+        message: "Product Not Found",
+      });
+    }
+
+    await StockHistory.create({
+      product: product._id,
+      productName: product.name,
+      action: "Deleted",
+      quantity: product.stock,
+      stockAfter: 0,
+    });
+
     await Product.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
@@ -127,7 +189,9 @@ export const deleteProduct = async (req, res) => {
 export const getRecentProducts = async (req, res) => {
   try {
     const products = await Product.find()
-      .sort({ createdAt: -1 })
+      .sort({
+        createdAt: -1,
+      })
       .limit(5);
 
     res.status(200).json(products);
@@ -144,22 +208,28 @@ export const getRecentProducts = async (req, res) => {
 // =======================
 export const getDashboardStats = async (req, res) => {
   try {
-    const totalProducts = await Product.countDocuments();
+    const totalProducts =
+      await Product.countDocuments();
 
-    const lowStockProducts = await Product.countDocuments({
-      stock: {
-        $gt: 0,
-        $lte: 5,
-      },
-    });
+    const lowStockProducts =
+      await Product.countDocuments({
+        stock: {
+          $gt: 0,
+          $lte: 5,
+        },
+      });
 
-    const outOfStockProducts = await Product.countDocuments({
-      stock: 0,
-    });
+    const outOfStockProducts =
+      await Product.countDocuments({
+        stock: 0,
+      });
 
-    const recentProducts = await Product.find()
-      .sort({ createdAt: -1 })
-      .limit(5);
+    const recentProducts =
+      await Product.find()
+        .sort({
+          createdAt: -1,
+        })
+        .limit(5);
 
     res.status(200).json({
       totalProducts,

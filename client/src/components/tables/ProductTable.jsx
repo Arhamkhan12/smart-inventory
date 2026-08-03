@@ -1,4 +1,35 @@
-function ProductTable({ products, deleteProduct, editProduct }) {
+import Swal from "sweetalert2";
+
+function ProductTable({
+  products,
+  deleteProduct,
+  editProduct,
+}) {
+  const handleDelete = (id) => {
+    Swal.fire({
+      title: "Delete Product?",
+      text: "You won't be able to recover this product!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#dc3545",
+      cancelButtonColor: "#6c757d",
+      confirmButtonText: "Yes, Delete",
+      cancelButtonText: "Cancel",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        deleteProduct(id);
+
+        Swal.fire({
+          icon: "success",
+          title: "Deleted!",
+          text: "Product deleted successfully.",
+          timer: 1500,
+          showConfirmButton: false,
+        });
+      }
+    });
+  };
+
   return (
     <div className="card shadow mt-4">
       <div className="card-header bg-dark text-white">
@@ -7,6 +38,7 @@ function ProductTable({ products, deleteProduct, editProduct }) {
 
       <div className="card-body table-responsive">
         <table className="table table-bordered table-hover align-middle">
+
           <thead className="table-light">
             <tr>
               <th>ID</th>
@@ -22,6 +54,7 @@ function ProductTable({ products, deleteProduct, editProduct }) {
           </thead>
 
           <tbody>
+
             {products.length === 0 ? (
               <tr>
                 <td colSpan="9" className="text-center">
@@ -31,6 +64,7 @@ function ProductTable({ products, deleteProduct, editProduct }) {
             ) : (
               products.map((product) => (
                 <tr key={product._id}>
+
                   <td>{product._id.slice(-6)}</td>
 
                   <td>
@@ -75,6 +109,7 @@ function ProductTable({ products, deleteProduct, editProduct }) {
                   </td>
 
                   <td>
+
                     <button
                       className="btn btn-warning btn-sm me-2"
                       onClick={() => editProduct(product)}
@@ -84,15 +119,21 @@ function ProductTable({ products, deleteProduct, editProduct }) {
 
                     <button
                       className="btn btn-danger btn-sm"
-                      onClick={() => deleteProduct(product._id)}
+                      onClick={() =>
+                        handleDelete(product._id)
+                      }
                     >
                       Delete
                     </button>
+
                   </td>
+
                 </tr>
               ))
             )}
+
           </tbody>
+
         </table>
       </div>
     </div>
