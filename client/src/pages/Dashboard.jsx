@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-import Sidebar from "../components/layout/Sidebar";
-import Navbar from "../components/layout/Navbar";
+import DashboardLayout from "../components/layout/DashboardLayout";
+import LoadingSpinner from "../components/common/LoadingSpinner";
+
 import DashboardCard from "../components/cards/DashboardCard";
 import RecentOrders from "../components/tables/RecentOrders";
 import AnalyticsChart from "../components/charts/AnalyticsChart";
@@ -25,6 +26,8 @@ function Dashboard() {
     recentOrders: [],
   });
 
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     fetchDashboard();
   }, []);
@@ -38,61 +41,63 @@ function Dashboard() {
       setStats(res.data);
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
 
+  if (loading) {
+    return <LoadingSpinner />;
+  }
+
   return (
-    <div className="d-flex">
+    <DashboardLayout>
 
-      <Sidebar />
+      <h2 className="fw-bold mb-4">
+        Dashboard
+      </h2>
 
-      <div className="flex-grow-1">
+      <div className="row">
 
-        <Navbar />
+        <DashboardCard
+          title="Total Products"
+          value={stats.totalProducts}
+          color="#0d6efd"
+          icon={<FaBoxOpen />}
+          link="/products"
+        />
 
-        <div className="container-fluid mt-4">
+        <DashboardCard
+          title="Total Customers"
+          value={stats.totalCustomers}
+          color="#198754"
+          icon={<FaUsers />}
+          link="/customers"
+        />
 
-          <div className="row">
+        <DashboardCard
+          title="Total Orders"
+          value={stats.totalOrders}
+          color="#ffc107"
+          icon={<FaShoppingCart />}
+          link="/orders"
+        />
 
-            <DashboardCard
-              title="Total Products"
-              value={stats.totalProducts}
-              color="#0d6efd"
-              icon={<FaBoxOpen />}
-            />
-
-            <DashboardCard
-              title="Total Customers"
-              value={stats.totalCustomers}
-              color="#198754"
-              icon={<FaUsers />}
-            />
-
-            <DashboardCard
-              title="Total Orders"
-              value={stats.totalOrders}
-              color="#ffc107"
-              icon={<FaShoppingCart />}
-            />
-
-            <DashboardCard
-              title="Revenue"
-              value={`₹${stats.totalRevenue}`}
-              color="#dc3545"
-              icon={<FaRupeeSign />}
-            />
-
-          </div>
-
-          <AnalyticsChart stats={stats} />
-
-          <RecentOrders orders={stats.recentOrders} />
-
-        </div>
+        <DashboardCard
+          title="Revenue"
+          value={`₹${stats.totalRevenue}`}
+          color="#dc3545"
+          icon={<FaRupeeSign />}
+          link="/reports"
+        />
 
       </div>
 
-    </div>
+      <AnalyticsChart stats={stats} />
+
+      <RecentOrders orders={stats.recentOrders} />
+
+    </DashboardLayout>
   );
 }
 

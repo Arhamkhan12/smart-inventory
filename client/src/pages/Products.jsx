@@ -2,6 +2,9 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 
+import DashboardLayout from "../components/layout/DashboardLayout";
+import LoadingSpinner from "../components/common/LoadingSpinner";
+
 import AddProductForm from "../components/forms/AddProductForm";
 import SearchProduct from "../components/forms/SearchProduct";
 import CategoryFilter from "../components/forms/CategoryFilter";
@@ -16,6 +19,8 @@ function Products() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
+
+  const [loading, setLoading] = useState(true);
 
   const productsPerPage = 5;
 
@@ -43,19 +48,30 @@ function Products() {
         "http://localhost:5000/api/categories"
       );
 
-      console.log("Categories:", res.data);
-
       setCategories(res.data);
     } catch (error) {
-      console.error(error);
       toast.error("Failed to load categories");
     }
   };
 
   useEffect(() => {
-    fetchProducts();
-    fetchCategories();
+    const loadData = async () => {
+      setLoading(true);
+
+      await Promise.all([
+        fetchProducts(),
+        fetchCategories(),
+      ]);
+
+      setLoading(false);
+    };
+
+    loadData();
   }, []);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, category]);
 
   // =============================
   // Add / Update Product
@@ -94,7 +110,8 @@ function Products() {
       fetchProducts();
     } catch (error) {
       toast.error(
-        error.response?.data?.message || "Something went wrong"
+        error.response?.data?.message ||
+          "Something went wrong"
       );
     }
   };
@@ -121,22 +138,30 @@ function Products() {
   // =============================
   const editProduct = (product) => {
     setEditingProduct(product);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
-  // =============================
+    // =============================
   // Search + Filter
   // =============================
-  const filteredProducts = products.filter((product) => {
-    const matchSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
+  const filteredProducts = products.filter(
+    (product) => {
 
-    const matchCategory =
-      category === "All" ||
-      product.category === category;
+      const matchSearch = product.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
 
-    return matchSearch && matchCategory;
-  });
+      const matchCategory =
+        category === "All" ||
+        product.category === category;
+
+      return matchSearch && matchCategory;
+    }
+  );
 
   // =============================
   // Pagination
@@ -151,13 +176,18 @@ function Products() {
   const indexOfFirstProduct =
     indexOfLastProduct - productsPerPage;
 
-  const currentProducts = filteredProducts.slice(
-    indexOfFirstProduct,
-    indexOfLastProduct
-  );
+  const currentProducts =
+    filteredProducts.slice(
+      indexOfFirstProduct,
+      indexOfLastProduct
+    );
+
+  if (loading) {
+    return <LoadingSpinner />;
+  }
 
   return (
-    <div className="container-fluid p-4">
+    <DashboardLayout>
 
       <h2 className="mb-4 fw-bold">
         Products Management
@@ -191,7 +221,7 @@ function Products() {
         setCurrentPage={setCurrentPage}
       />
 
-    </div>
+    </DashboardLayout>
   );
 }
 
