@@ -83,44 +83,6 @@ npm install
 cd server
 npm install
 
-🔐 Environment Variables
-
-Create a ".env" file inside the backend/server folder.
-
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-
-CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
-CLOUDINARY_API_KEY=your_cloudinary_api_key
-CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-
-Never upload your ".env" file to GitHub.
-
-Add this to ".gitignore":
-
-.env
-node_modules/
-
-▶️ Running the Project
-
-Start Backend
-
-cd server
-node server.js
-
-For development:
-
-npm run dev
-
-Start Frontend
-
-Open another terminal:
-
-npm run dev
-
-Then open the local Vite URL shown in the terminal.
-
 🗄️ Database
 
 This project uses MongoDB for storing:
